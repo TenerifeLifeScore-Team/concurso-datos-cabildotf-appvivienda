@@ -1,32 +1,45 @@
-import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'config/theme/app_theme.dart';
-import 'screens/home_screen.dart';
-import 'screens/onboarding_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() async {
+import 'package:tenerife_lifescore/config/dependencias_aplicacion.dart';
+import 'package:tenerife_lifescore/config/theme/app_theme.dart';
+import 'package:tenerife_lifescore/features/home/pantalla_principal.dart';
+import 'package:tenerife_lifescore/features/onboarding/pantalla_onboarding.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  final prefs = await SharedPreferences.getInstance();
-  final bool haVistoOnboarding = prefs.getBool('ha_visto_onboarding') ?? false;
-
-  runApp(TenerifeLifeScoreApp(mostrarOnboarding: !haVistoOnboarding));
+  final dependencias = await DependenciasAplicacion.crear();
+  final onboardingVisto = await dependencias.registroOnboarding
+      .onboardingVisto();
+  runApp(
+    TenerifeLifeScoreApp(
+      mostrarOnboarding: !onboardingVisto,
+      dependencias: dependencias,
+    ),
+  );
 }
 
 class TenerifeLifeScoreApp extends StatelessWidget {
-  final bool mostrarOnboarding;
+  const TenerifeLifeScoreApp({
+    super.key,
+    required this.mostrarOnboarding,
+    required this.dependencias,
+  });
 
-  const TenerifeLifeScoreApp({super.key, required this.mostrarOnboarding});
+  final bool mostrarOnboarding;
+  final DependenciasAplicacion dependencias;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Tenerife LifeScore',
-      debugShowCheckedModeBanner: false, 
-      
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      
-      home: mostrarOnboarding ? const OnboardingScreen() : const HomeScreen()
+      home: mostrarOnboarding
+          ? PantallaOnboarding(
+              registroOnboarding: dependencias.registroOnboarding,
+              dependencias: dependencias,
+            )
+          : PantallaPrincipal(dependencias: dependencias),
     );
   }
 }
