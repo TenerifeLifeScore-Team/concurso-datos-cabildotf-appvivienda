@@ -29,14 +29,14 @@ testpaths = [
   "etl-pipeline/tests",
 ]
 addopts = "--strict-markers -ra"
-pythonpath = ["."]
+pythonpath = [".", "streamlit-app", "etl-pipeline"]
 
 [tool.coverage.run]
 branch = true
 source = [
   "packages/lifescore-core/src/lifescore_core",
   "backend/app",
-  "streamlit-app/app",
+  "streamlit-app/dashboard",
   "etl-pipeline",
 ]
 omit = [

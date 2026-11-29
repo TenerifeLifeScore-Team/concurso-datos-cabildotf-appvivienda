@@ -35,7 +35,6 @@ backend_api/data-processed/
 streamlit-app/data/
 streamlit-app/data-processed/
 mobile/assets/data/*.geojson
-mobile_app/assets/data/*.geojson
 entregables/
 
 # 6. Flutter / Dart
