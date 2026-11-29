@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lifescore-core"
+version = "2.0.0"
+description = "Núcleo de dominio de Tenerife LifeScore: modelos, cálculo, puertos y casos de uso"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+geo = ["geopandas>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
