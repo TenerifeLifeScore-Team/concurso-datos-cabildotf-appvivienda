@@ -26,7 +26,7 @@ def _solicitud() -> SolicitudResumen:
 
 def test_envia_modelo_temperatura_y_separador_al_proveedor():
     cliente = ClienteGroqFalso()
-    generador = GeneradorResumenGroq(cliente=cliente, modelo="modelo/personalizado")
+    generador = GeneradorResumenGroq(clave_api=None, modelo="modelo/personalizado", cliente=cliente)
 
     texto = generador.generar_resumen(_solicitud())
 
@@ -39,7 +39,7 @@ def test_envia_modelo_temperatura_y_separador_al_proveedor():
 
 def test_los_mensajes_incluyen_contexto_tono_y_puntuacion():
     cliente = ClienteGroqFalso()
-    generador = GeneradorResumenGroq(cliente=cliente, modelo="modelo")
+    generador = GeneradorResumenGroq(clave_api=None, modelo="modelo", cliente=cliente)
 
     generador.generar_resumen(_solicitud())
 

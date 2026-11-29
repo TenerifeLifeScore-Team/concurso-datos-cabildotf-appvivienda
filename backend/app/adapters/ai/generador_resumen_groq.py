@@ -25,16 +25,18 @@ que hay, y explicando la puntuación obtenida.
 class GeneradorResumenGroq(ProveedorResumenIA):
     def __init__(
         self,
-        cliente: Groq,
+        clave_api: str | None,
         modelo: str,
         temperatura: float = TEMPERATURA_RESUMEN,
+        cliente: Groq | None = None,
     ) -> None:
-        self._cliente = cliente
+        self._clave_api = clave_api
         self._modelo = modelo
         self._temperatura = temperatura
+        self._cliente = cliente
 
     def generar_resumen(self, solicitud: SolicitudResumen) -> str:
-        respuesta = self._cliente.chat.completions.create(
+        respuesta = self._obtener_cliente().chat.completions.create(
             messages=[
                 {"role": "system", "content": MENSAJE_SISTEMA.strip()},
                 {"role": "user", "content": _mensaje_usuario(solicitud)},
@@ -44,6 +46,11 @@ class GeneradorResumenGroq(ProveedorResumenIA):
             stop=[SEPARADOR_PARRAFOS],
         )
         return respuesta.choices[0].message.content.strip()
+
+    def _obtener_cliente(self) -> Groq:
+        if self._cliente is None:
+            self._cliente = Groq(api_key=self._clave_api)
+        return self._cliente
 
 
 def _mensaje_usuario(solicitud: SolicitudResumen) -> str:

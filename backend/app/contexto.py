@@ -2,8 +2,6 @@ import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from groq import Groq
-
 from backend.app.adapters.ai.generador_resumen_groq import GeneradorResumenGroq
 from backend.app.config import ConfiguracionAplicacion
 from lifescore_core.adapters.geojson.configuracion import (
@@ -63,6 +61,6 @@ def _crear_proveedor_resumen(
     configuracion: ConfiguracionAplicacion,
 ) -> GeneradorResumenGroq:
     return GeneradorResumenGroq(
-        cliente=Groq(api_key=configuracion.clave_api_groq),
+        clave_api=configuracion.clave_api_groq,
         modelo=configuracion.modelo_resumen,
     )
