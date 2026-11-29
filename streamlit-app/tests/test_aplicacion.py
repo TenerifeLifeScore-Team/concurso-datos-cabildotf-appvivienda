@@ -33,3 +33,16 @@ def test_cambia_a_la_vista_de_zona_especifica(app_streamlit):
     assert not app_streamlit.exception
     entradas = [entrada.label for entrada in app_streamlit.text_input]
     assert any("Buscar dirección" in etiqueta for etiqueta in entradas)
+
+
+def test_escanea_una_zona_introduciendo_coordenadas(app_streamlit):
+    app_streamlit.run()
+    app_streamlit.radio[0].set_value("Zona específica").run()
+    app_streamlit.text_input[0].set_value("28.3, -16.55").run()
+
+    boton = next(boton for boton in app_streamlit.button if "Escanear Zona" in boton.label)
+    boton.click().run()
+
+    assert not app_streamlit.exception
+    assert len(app_streamlit.metric) == 1
+    assert app_streamlit.error == []
