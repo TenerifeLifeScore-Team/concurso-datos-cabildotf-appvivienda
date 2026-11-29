@@ -26,7 +26,9 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-REPOSITORIO_API = "https://api.github.com/repos/TenerifeLifeScore-Team/concurso-datos-cabildotf-appvivienda"
+REPOSITORIO_API = (
+    "https://api.github.com/repos/TenerifeLifeScore-Team/concurso-datos-cabildotf-appvivienda"
+)
 RAIZ_REPOSITORIO = Path(__file__).resolve().parent.parent
 
 ASSETS_TAR = {
@@ -40,7 +42,7 @@ ARCHIVOS_SUELTOS = {
     "grid-movil.geojson": RAIZ_REPOSITORIO / "mobile" / "assets" / "data" / "grid_tenerife.geojson",
 }
 
-CONEXION_SEGURA = "https://"
+PREFIJO_URL_SEGURA = "https://"
 
 
 def obtener_ultima_release() -> dict:
@@ -65,16 +67,17 @@ def extraer_tarball(bytes_tarball: bytes, destino: Path) -> None:
 
 
 def descargar_asset(asset: dict, destino: Path, forzar: bool) -> None:
+    es_tarball = asset["name"].endswith((".tar.gz", ".tgz"))
     if destino.exists() and not forzar:
         print(f"✓ ya presente, se omite: {destino}")
         return
     url = asset["browser_download_url"]
-    if not url.startswith(CONEXION_SEGURA):
+    if not url.startswith(PREFIJO_URL_SEGURA):
         raise ValueError(f"URL de descarga no segura: {url}")
     destino.parent.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen(url) as respuesta:
         contenido = respuesta.read()
-    if destino.suffix in {".gz", ".tgz"}:
+    if es_tarball:
         extraer_tarball(contenido, destino)
         print(f"✓ extraído en: {destino}")
     else:
@@ -96,7 +99,10 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        release = obtener_release_por_version(args.version) if args.version else obtener_ultima_release()
+        if args.version:
+            release = obtener_release_por_version(args.version)
+        else:
+            release = obtener_ultima_release()
     except Exception as error:
         print(f"✗ No se pudo leer la release: {error}", file=sys.stderr)
         return 1
@@ -105,7 +111,7 @@ def main() -> int:
     assets = {asset["name"]: asset for asset in release.get("assets", [])}
     print(f"Release: {etiqueta} ({len(assets)} assets)")
 
-    pendientes = {**{k: v for k, v in ASSETS_TAR.items()}, **ARCHIVOS_SUELTOS}
+    pendientes = {**ASSETS_TAR, **ARCHIVOS_SUELTOS}
     faltantes = [nombre for nombre in pendientes if nombre not in assets]
     if faltantes:
         print(f"✗ La release no contiene: {', '.join(faltantes)}", file=sys.stderr)
