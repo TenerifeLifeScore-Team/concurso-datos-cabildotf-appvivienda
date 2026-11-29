@@ -1,0 +1,6 @@
+geopandas==1.2.0
+pandas==3.1.1
+numpy==2.5.5
+pydeck==0.9.3
+streamlit==1.67.0
+geopy==2.5.0

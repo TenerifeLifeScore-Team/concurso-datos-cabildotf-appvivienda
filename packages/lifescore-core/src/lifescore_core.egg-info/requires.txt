@@ -1,0 +1,4 @@
+numpy>=2.0
+
+[geo]
+geopandas>=1.0

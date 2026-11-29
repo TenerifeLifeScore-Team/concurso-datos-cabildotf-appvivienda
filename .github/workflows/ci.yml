@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e "packages/lifescore-core[geo]"
+          pip install -r backend/requirements.txt
+          pip install -r streamlit-app/requirements.txt
+          pip install -r etl-pipeline/requirements.txt
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Tests with coverage
+        run: pytest --cov --cov-report=term-missing
+
+  dart:
+    name: Dart
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Format
+        run: dart format --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test --coverage
+
+      - name: Coverage gate
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          total = 0
+          cubierto = 0
+          for bloque in Path("coverage/lcov.info").read_text().split("end_of_record"):
+              lineas = [l for l in bloque.splitlines() if l.startswith("LF:")]
+              cubiertas = [l for l in bloque.splitlines() if l.startswith("LH:")]
+              if lineas:
+                  total += int(lineas[0][3:])
+                  cubierto += int(cubiertas[0][3:])
+          porcentaje = 100 * cubierto / total
+          print(f"Cobertura Dart: {porcentaje:.1f}%")
+          if porcentaje < 75:
+              raise SystemExit(f"Cobertura insuficiente: {porcentaje:.1f}%")
+          EOF

@@ -8,11 +8,16 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
 # 2. Entornos Virtuales
 venv/
 env/
-.env
+.venv/
 
 # 3. Jupyter Notebooks
 .ipynb_checkpoints/
@@ -20,3 +25,19 @@ env/
 # 4. Archivos del Sistema Operativo
 .DS_Store
 Thumbs.db
+
+# 5. Datos y binarios (se obtienen con scripts/descargar_datos.py)
+etl-pipeline/data-raw/
+etl-pipeline/data-clean/
+etl-pipeline/data-processed/
+backend/data/
+streamlit-app/data/
+mobile/assets/data/*.geojson
+entregables/
+
+# 6. Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins-dependencies
+mobile/coverage/
+mobile/*.iml

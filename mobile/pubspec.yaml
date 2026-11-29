@@ -1,0 +1,36 @@
+name: tenerife_lifescore
+description: "App de Tenerife LifeScore: mapa de calor y análisis de zonas de la isla."
+publish_to: "none"
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  connectivity_plus: ^7.0.0
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  flutter_map: ^6.1.0
+  geolocator: ^11.0.0
+  http: ^1.2.0
+  latlong2: ^0.9.1
+  material_ui: ^1.11.1
+  shared_preferences: ^2.5.4
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^7.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/grid_tenerife.geojson
+    - assets/icons/icono_binario.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/icono_full.png"
