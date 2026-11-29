@@ -31,9 +31,7 @@ etl-pipeline/data-raw/
 etl-pipeline/data-clean/
 etl-pipeline/data-processed/
 backend/data/
-backend_api/data-processed/
 streamlit-app/data/
-streamlit-app/data-processed/
 mobile/assets/data/*.geojson
 entregables/
 
@@ -41,4 +39,5 @@ entregables/
 mobile/.dart_tool/
 mobile/build/
 mobile/.flutter-plugins-dependencies
+mobile/coverage/
 mobile/*.iml
