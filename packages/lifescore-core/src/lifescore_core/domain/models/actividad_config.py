@@ -29,3 +29,18 @@ class ActividadConfig:
             peso=float(datos.get("peso", PESO_POR_DEFECTO)),
             limite=float(datos.get("limite", LIMITE_POR_DEFECTO)),
         )
+
+    def a_diccionario(self) -> dict[str, str | float]:
+        return {
+            "macro_categoria": self.macro_categoria,
+            "grupo_slider": self.grupo_slider,
+            "peso": self.peso,
+            "limite": self.limite,
+            "nombre_ui": self.nombre_ui,
+        }
+
+
+def serializar_configuracion(
+    configuraciones: Mapping[str, ActividadConfig],
+) -> dict[str, dict[str, str | float]]:
+    return {config.clave: config.a_diccionario() for config in configuraciones.values()}
