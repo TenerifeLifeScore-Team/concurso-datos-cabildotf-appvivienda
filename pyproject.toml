@@ -29,6 +29,7 @@ testpaths = [
   "etl-pipeline/tests",
 ]
 addopts = "--strict-markers -ra"
+pythonpath = ["."]
 
 [tool.coverage.run]
 branch = true
