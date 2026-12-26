@@ -1,3 +1,5 @@
+**Idioma:** **Español** · [English](README.en.md)
+
 # 📍 Tenerife LifeScore
 
 **Tenerife LifeScore** es una solución tecnológica avanzada diseñada para ayudar a los ciudadanos a encontrar su lugar ideal para vivir en la isla de Tenerife. Utilizando el poder de los **Datos Abiertos** y la **Inteligencia Artificial**, la aplicación analiza miles de puntos de datos para puntuar cada rincón de la isla según las necesidades reales de cada persona.
